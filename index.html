@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Reading Room — Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Serif+4:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="eyebrow">Est. today · Personal collection</p>
+      <h1 class="site-title">The Reading Room</h1>
+      <p class="subtitle">A small catalog for the books you own, borrowed, or intend to finish someday.</p>
+    </div>
+    <button id="new-book-btn" class="btn btn-primary">+ New book</button>
+  </header>
+
+  <main>
+    <section id="shelf-status" class="shelf-status"></section>
+
+    <div id="library-grid" class="library-grid">
+      <!-- Kartat e librave -->
+    </div>
+
+    <div id="empty-state" class="empty-state" hidden>
+      <p class="empty-title">The shelf is empty.</p>
+      <p class="empty-body">Catalog your first book to start the collection.</p>
+    </div>
+  </main>
+
+  <!-- Pjesa liber dialog -->
+  <dialog id="book-dialog">
+    <form id="book-form" method="dialog">
+      <h2 class="dialog-title">Catalog a new book</h2>
+
+      <label for="title">Title</label>
+      <input type="text" id="title" name="title" required autocomplete="off" placeholder="The Odyssey" />
+
+      <label for="author">Author</label>
+      <input type="text" id="author" name="author" required autocomplete="off" placeholder="Homer" />
+
+      <label for="pages">Pages</label>
+      <input type="number" id="pages" name="pages" min="1" required placeholder="320" />
+
+      <fieldset class="read-fieldset">
+        <legend>Have you read it?</legend>
+        <label class="checkbox-row">
+          <input type="checkbox" id="read" name="read" />
+          <span>Yes, already read</span>
+        </label>
+      </fieldset>
+
+      <div class="dialog-actions">
+        <button type="button" id="cancel-btn" class="btn btn-ghost">Cancel</button>
+        <button type="submit" id="submit-btn" class="btn btn-primary">Add to shelf</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

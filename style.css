@@ -1,0 +1,315 @@
+:root {
+  --paper: #EDE6D6;
+  --card: #FFFDF7;
+  --ink: #2B2A28;
+  --ink-soft: #6B6558;
+  --green: #2F4A3D;
+  --green-dark: #1E3129;
+  --brass: #B8873A;
+  --stamp-red: #8B3A3A;
+  --rule: rgba(43, 42, 40, 0.14);
+  --radius: 6px;
+  --shadow: 0 1px 2px rgba(43,42,40,0.08), 0 4px 12px rgba(43,42,40,0.06);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  background-image:
+    linear-gradient(rgba(43,42,40,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43,42,40,0.02) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--ink);
+  font-family: 'Source Serif 4', Georgia, serif;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 48px 48px 32px;
+  border-bottom: 2px solid var(--green);
+}
+
+.header-inner { max-width: 640px; }
+
+.eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin: 0 0 10px;
+}
+
+.site-title {
+  font-family: 'Fraunces', serif;
+  font-size: 44px;
+  font-weight: 600;
+  margin: 0 0 12px;
+  color: var(--green-dark);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 16px;
+  max-width: 46ch;
+}
+
+main {
+  padding: 32px 48px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.shelf-status {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-bottom: 20px;
+  letter-spacing: 0.03em;
+}
+
+/* Butonat */
+.btn {
+  font-family: 'Source Serif 4', serif;
+  font-size: 15px;
+  padding: 11px 20px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.15s ease;
+}
+.btn:active { transform: scale(0.98); }
+
+.btn-primary {
+  background: var(--green);
+  color: #FDFAF1;
+  border-color: var(--green);
+}
+.btn-primary:hover { background: var(--green-dark); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  border-color: var(--rule);
+}
+.btn-ghost:hover { background: rgba(43,42,40,0.05); }
+
+.btn-text {
+  background: none;
+  border: none;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  cursor: pointer;
+  padding: 4px 0;
+}
+.btn-text:hover { color: var(--stamp-red); }
+
+/* Gridi i libraris */
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.book-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.book-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 22px;
+  width: 1px;
+  height: 100%;
+  background: var(--rule);
+}
+
+.call-number {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+  margin-left: 26px;
+}
+
+.book-title {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+  margin-left: 26px;
+  color: var(--ink);
+}
+
+.book-author {
+  margin: 0;
+  margin-left: 26px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-style: italic;
+}
+
+.book-pages {
+  margin: 0;
+  margin-left: 26px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.status-stamp {
+  align-self: flex-start;
+  margin-left: 26px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 3px;
+  border: 1.5px solid currentColor;
+  transform: rotate(-2deg);
+}
+
+.status-stamp.read {
+  color: var(--green);
+}
+.status-stamp.unread {
+  color: var(--stamp-red);
+}
+
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-left: 26px;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--rule);
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  border: 1px dashed var(--rule);
+  border-radius: var(--radius);
+}
+.empty-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  color: var(--green-dark);
+  margin: 0 0 6px;
+}
+.empty-body {
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* Dialogu */
+dialog {
+  border: none;
+  border-radius: 10px;
+  padding: 0;
+  background: var(--card);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  width: min(420px, 90vw);
+}
+dialog::backdrop {
+  background: rgba(30, 28, 24, 0.45);
+}
+
+#book-form {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dialog-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  margin: 0 0 18px;
+  color: var(--green-dark);
+}
+
+#book-form label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  margin-top: 12px;
+}
+
+#book-form input[type="text"],
+#book-form input[type="number"] {
+  font-family: 'Source Serif 4', serif;
+  font-size: 15px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: #FBF8EF;
+  color: var(--ink);
+  margin-top: 4px;
+}
+#book-form input:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(47,74,61,0.12);
+}
+
+.read-fieldset {
+  border: none;
+  padding: 0;
+  margin: 16px 0 4px;
+}
+.read-fieldset legend {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  padding: 0;
+}
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-family: 'Source Serif 4', serif;
+  font-size: 15px;
+  color: var(--ink);
+}
+.checkbox-row input { width: 16px; height: 16px; accent-color: var(--green); }
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+@media (max-width: 640px) {
+  .site-header, main { padding-left: 20px; padding-right: 20px; }
+  .site-title { font-size: 32px; }
+}
